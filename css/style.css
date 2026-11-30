@@ -817,7 +817,3 @@ a { color: inherit; }
   .cta { flex-direction: column; }
   .btn { width: 100%; }
 }
-
-/* ===== معاينة مؤقتة: أبيض وأسود — احذف هذه الكتلة للرجوع ===== */
-html { filter: grayscale(1); }
-/* ===== نهاية المعاينة المؤقتة ===== */
