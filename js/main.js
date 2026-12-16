@@ -54,7 +54,9 @@
 
   var saved = null;
   try { saved = localStorage.getItem(LANG_KEY); } catch (e) { /* تجاهل */ }
-  if (saved === "en") applyLang("en");
+  /* الافتراضي إنجليزي؛ العربية تظهر فقط إذا اختارها الزائر من قبل.
+     يعمل قبل بدء كتابة الاسم بالبريلودر، فما في ومضة بلغة غير المطلوبة. */
+  applyLang(saved === "ar" ? "ar" : "en");
 
   if (langBtn) {
     langBtn.addEventListener("click", function () {
@@ -73,22 +75,26 @@
 
     if (reduceMotion) { pre.remove(); return; }
 
-    var word = "حسن عيون السود";
+    var word = "Hasan Oyoun AlSoud";
+    var sub = document.getElementById("preSub");
     var el = document.getElementById("preWord");
     var caret = document.getElementById("preCaret");
     var i = 0;
 
     function finish() {
       if (caret) caret.style.display = "none";
+      if (sub) sub.classList.add("in");
       if (hasGsap) {
         gsap.to(pre, {
-          yPercent: -100, duration: .8, ease: "power4.inOut", delay: .2,
+          yPercent: -100, duration: .8, ease: "power4.inOut", delay: .85,
           onComplete: function () { pre.remove(); }
         });
       } else {
-        pre.style.transition = "transform .5s ease";
-        pre.style.transform = "translateY(-100%)";
-        setTimeout(function () { pre.remove(); }, 520);
+        setTimeout(function () {
+          pre.style.transition = "transform .5s ease";
+          pre.style.transform = "translateY(-100%)";
+        }, 650);
+        setTimeout(function () { pre.remove(); }, 1100);
       }
     }
     function type() {
@@ -96,7 +102,7 @@
         el.textContent = word.slice(0, i++);
         setTimeout(type, 65);
       } else {
-        setTimeout(finish, 320);
+        setTimeout(finish, 260);
       }
     }
     setTimeout(type, 550); /* تبدأ الكتابة بعد ظهور الصورة */

@@ -866,3 +866,99 @@ a { color: inherit; }
   width: 9px; height: 9px; border-radius: 50%;
   background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
 }
+
+/* ===== لوحة النظام التشغيلي — تصميم موحّد مع السيرة الذاتية ===== */
+.prohouse-system-showcase {
+  background: linear-gradient(118deg, #0A4D3C 0%, #11654E 58%, #167A5C 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  border-radius: 18px !important;
+  overflow: hidden;
+  box-shadow: 0 26px 60px -34px rgb(6 78 70 / .6) !important;
+}
+
+.ph-sys-bar {
+  background: rgba(0, 0, 0, .16) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .12) !important;
+  padding: 14px 20px !important;
+}
+.ph-sys-brand { color: #fff !important; font-size: 14.5px !important; letter-spacing: .01em; }
+.ph-sys-branch { color: #BFE7D7 !important; }
+
+/* مؤشر التشغيل: نقطة نابضة بدل الإيموجي */
+.ph-sys-sync {
+  display: inline-flex; align-items: center; gap: 7px;
+  color: #A7F3D0 !important; font-size: 12px !important; font-weight: 700 !important;
+}
+.ph-sys-sync::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%;
+  background: #34D399; box-shadow: 0 0 0 3px rgb(52 211 153 / .22);
+  animation: pulse 2.4s var(--ease) infinite;
+}
+
+.ph-expand-btn {
+  background: rgba(255, 255, 255, .13) !important;
+  color: #EAF7F1 !important;
+  border: 1px solid rgba(255, 255, 255, .3) !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important; font-weight: 700 !important;
+  padding: 6px 15px !important;
+}
+.ph-expand-btn:hover { background: rgba(255, 255, 255, .22) !important; transform: translateY(-1px); }
+
+.ph-main-panel {
+  background: rgba(255, 255, 255, .07) !important;
+  border: 1px solid rgba(255, 255, 255, .13) !important;
+  border-radius: 14px !important;
+}
+.ph-panel-head { border-bottom: 1px solid rgba(255, 255, 255, .13) !important; }
+.ph-panel-title { color: #fff !important; font-size: 15px !important; }
+
+/* بطاقات النتائج: عائلة خضراء واحدة */
+.ph-kpi,
+.ph-kpi.ok,
+.ph-kpi.info,
+.ph-kpi.warn {
+  background: rgba(255, 255, 255, .08) !important;
+  border: 1px solid rgba(255, 255, 255, .16) !important;
+  border-radius: 12px !important;
+}
+.ph-kpi { border-inline-start: 3px solid #34D399 !important; }
+.ph-kpi-lbl { color: #A7F3D0 !important; font-size: 12px !important; font-weight: 700 !important; }
+.ph-kpi-val { color: #fff !important; font-size: 18px !important; }
+.ph-kpi-sub { color: #D7EDE4 !important; opacity: 1 !important; font-weight: 500 !important; line-height: 1.6; }
+
+/* أزرار القدم داخل اللوحة الداكنة */
+.ph-sys-footer .btn.solid {
+  background: #fff !important; color: var(--accent-deep) !important;
+  border-color: #fff !important; box-shadow: none !important;
+}
+.ph-sys-footer .btn.line {
+  color: #EAF7F1 !important; border-color: rgba(255, 255, 255, .45) !important;
+}
+.ph-sys-footer .btn.line:hover { background: rgba(255, 255, 255, .12) !important; color: #fff !important; }
+
+.ph-sys-branch {
+  background: rgba(255, 255, 255, .10) !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  border-radius: 999px !important;
+  padding: 3px 11px !important;
+}
+.ph-sys-footer {
+  background: transparent !important;
+  border-top: 1px solid rgba(255, 255, 255, .12) !important;
+  padding: 16px 20px !important;
+  margin-top: 0 !important;
+}
+
+/* ===== شاشة الدخول: الاسم بالإنجليزية وتحته العربية ===== */
+#preloader .pre-sub {
+  margin-top: 4px;
+  font-family: 'Tajawal', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1rem, 3.6vw, 1.5rem);
+  color: var(--accent-bright);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .5s var(--ease), transform .5s var(--ease);
+}
+#preloader .pre-sub.in { opacity: .92; transform: translateY(0); }
