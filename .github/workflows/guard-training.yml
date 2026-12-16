@@ -1,0 +1,13 @@
+name: Guard training folder
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: training/ must exist
+        run: |
+          test -f training/index.html && test -f training/app.js || { echo "::error::training/ app is missing. It must not be deleted (see CLAUDE.md)."; exit 1; }
