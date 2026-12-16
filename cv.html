@@ -2,327 +2,122 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<title>السيرة الذاتية — حسن عيون السود | Hasan Oyoun AlSoud Executive CV</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
-
-  @page {
-    size: A4;
-    margin: 0;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'Tajawal', sans-serif;
-    color: #18181b;
-    background: #ffffff;
-    line-height: 1.5;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    width: 210mm;
-    min-height: 297mm;
-    margin: 0 auto;
-    padding: 24px 28px;
-  }
-
-  /* HEADER SECTION */
-  .cv-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 3px solid #0B6E62;
-    padding-bottom: 16px;
-    margin-bottom: 20px;
-  }
-
-  .cv-title-group h1 {
-    font-size: 26px;
-    font-weight: 900;
-    color: #0B6E62;
-    margin-bottom: 4px;
-    letter-spacing: -0.5px;
-  }
-
-  .cv-title-group .role {
-    font-size: 15px;
-    font-weight: 700;
-    color: #3f3f46;
-    background: #e6f4f1;
-    padding: 3px 10px;
-    border-radius: 4px;
-    display: inline-block;
-  }
-
-  .cv-contact {
-    text-align: left;
-    font-size: 12px;
-    color: #52525b;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    font-weight: 500;
-  }
-
-  .cv-contact span strong { color: #0B6E62; }
-
-  /* SECTION STYLING */
-  .sec-heading {
-    font-size: 14px;
-    font-weight: 800;
-    color: #0B6E62;
-    text-transform: uppercase;
-    border-bottom: 1.5px solid #d4d4d8;
-    padding-bottom: 4px;
-    margin-bottom: 10px;
-    margin-top: 16px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .sec-heading::before {
-    content: '';
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    background: #0B6E62;
-    border-radius: 2px;
-  }
-
-  .summary-p {
-    font-size: 12.5px;
-    color: #3f3f46;
-    line-height: 1.6;
-    text-align: justify;
-  }
-
-  /* TWO COLUMN LAYOUT FOR SKILLS & ASSETS */
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  .skill-list {
-    list-style: none;
-    display: grid;
-    gap: 6px;
-  }
-
-  .skill-list li {
-    font-size: 12px;
-    color: #27272a;
-    background: #f4f4f5;
-    padding: 5px 8px;
-    border-radius: 5px;
-    border-right: 3px solid #0B6E62;
-    font-weight: 600;
-  }
-
-  /* EXPERIENCE TIMELINE STYLING */
-  .exp-item {
-    margin-bottom: 14px;
-    position: relative;
-    padding-right: 14px;
-    border-right: 2px solid #e4e4e7;
-  }
-
-  .exp-item.current {
-    border-right-color: #0B6E62;
-  }
-
-  .exp-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 4px;
-  }
-
-  .exp-role {
-    font-size: 14px;
-    font-weight: 800;
-    color: #18181b;
-  }
-
-  .exp-role span {
-    font-size: 12px;
-    font-weight: 600;
-    color: #0B6E62;
-  }
-
-  .exp-date {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #71717a;
-    background: #f4f4f5;
-    padding: 2px 7px;
-    border-radius: 4px;
-  }
-
-  .exp-desc {
-    font-size: 12px;
-    color: #3f3f46;
-    line-height: 1.55;
-  }
-
-  .exp-bullets {
-    margin-top: 4px;
-    padding-right: 14px;
-    font-size: 11.5px;
-    color: #4b5563;
-  }
-
-  .exp-bullets li { margin-bottom: 2px; }
-
-  /* DIGITAL ASSETS BADGES */
-  .assets-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-
-  .asset-card {
-    border: 1px solid #e4e4e7;
-    background: #fafafa;
-    padding: 8px 10px;
-    border-radius: 6px;
-  }
-
-  .asset-card h4 {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: #0B6E62;
-    margin-bottom: 2px;
-  }
-
-  .asset-card p {
-    font-size: 11px;
-    color: #52525b;
-  }
-
-  .footer-note {
-    margin-top: 18px;
-    padding-top: 10px;
-    border-top: 1px solid #e4e4e7;
-    text-align: center;
-    font-size: 11px;
-    color: #71717a;
-    font-weight: 600;
-  }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>السيرة الذاتية — حسن عيون السود | Hasan Oyoun AlSoud CV</title>
+<link rel="stylesheet" href="assets/cv.css" />
 </head>
 <body>
 
-  <!-- HEADER -->
-  <div class="cv-header">
-    <div class="cv-title-group">
+  <header class="top">
+    <img src="assets/images/hasan.jpg" alt="" />
+    <div>
       <h1>حسن عيون السود</h1>
-      <span class="role">تخصص: تشغيل مطاعم وتطوير مشاريع</span>
+      <div class="en">HASAN OYOUN ALSOUD</div>
+      <div class="role"><b>مساعد مشرف عام</b> — مطعم برو هاوس · جدة</div>
     </div>
-    <div class="cv-contact">
-      <span>📍 <strong>الموقع:</strong> جدة، المملكة العربية السعودية</span>
-      <span>📧 <strong>البريد:</strong> Hasanoyouna@gmail.com</span>
-      <span>🌐 <strong>الموقع الشخصي:</strong> hsnoals.com</span>
-      <span>💻 <strong>GitHub:</strong> github.com/hasanoyounalsoud-stack</span>
-    </div>
-  </div>
+  </header>
 
-  <!-- SUMMARY -->
-  <div class="sec-heading">الملف المهني والملخص التشغيلي</div>
-  <p class="summary-p">
-    مهني متخصص في تشغيل المطاعم وتطوير مشاريع الفروع والمطابخ المركزية. أمتلك خبرة ميدانية وتقنية متكاملة تبدأ من الإشراف المباشر على أرض الصالة وقيادة الفروع، متابعة إنتاج المطبخ المركزي بالوزن الفعلي، حصر الهدر والمخزون، إدارة تطبيقات التوصيل والاشتراكات، وصولاً إلى هندسة وتطوير الأنظمة التشغيلية الرقمية الداعمة (PWA) والمواقع الإلكترونية بكود مخصص لضمان استدامة الأداء ودقة البيانات.
-  </p>
+  <div class="body">
+    <main class="main">
 
-  <!-- KEY EXPERIENCES -->
-  <div class="sec-heading">الخبرات المهنية والتجهيز التشغيلي</div>
+      <section>
+        <h2>نبذة</h2>
+        <p class="summary">أعمل في تطوير الأعمال: أرصد ما يعطّل العمل اليومي وأحوّله إلى نظام يعمل ويتحسّن باستمرار. وفي مطعم برو هاوس، حيث أعمل مساعد مشرف عام، <b>طوّرتُ موقعًا تشغيليًا متكاملًا يقدّم حلولًا تطويرية ذكية</b> يستخدمه الفريق يوميًا، وما زلتُ أطوّره بحسب احتياج العمل.</p>
+      </section>
 
-  <div class="exp-item current">
-    <div class="exp-head">
-      <div class="exp-role">مطعم برو هاوس — <span>مساعد مشرف عام (3 فروع والمطبخ المركزي)</span></div>
-      <div class="exp-date">11/2025 – الآن</div>
-    </div>
-    <div class="exp-desc">
-      الإشراف الفعلي الميداني على 3 فروع (عبداللطيف جميل، الروضة، الشاطئ) والمطبخ المركزي:
-    </div>
-    <ul class="exp-bullets">
-      <li>متابعة استلام إنتاج المطبخ المركزي بالوزن الفعلي مقارنة بالطلبيات وتوثيق انحراف الأوزان.</li>
-      <li>حصر الهدر اليومي، تصنيفه بأسبابه، وإدارة طلبية اليوم التالي بين الشيف ومدراء الفروع.</li>
-      <li>إدارة تطبيقات التوصيل، متابعة مبيعات الكاشير (POS)، وتشغيل تطبيق الاشتراكات (تكرار).</li>
-      <li>ربط بوت آلي لإرسال ملخص تقارير المبيعات والجرد اليومية مباشرة للإدارة عبر الواتساب (WhatsApp Bot).</li>
-      <li>تصميم وتطوير تطبيق ويب تشغيلي داخلي (PWA) بـ 75+ دالة برمجية Apps Script وقواعد Google Sheets.</li>
-    </ul>
-  </div>
-
-  <div class="exp-item">
-    <div class="exp-head">
-      <div class="exp-role">أورنج بيد آند باث — <span>من المستودع إلى تشغيل الموقع والإشراف</span></div>
-      <div class="exp-date">11/2024 – 11/2025</div>
-    </div>
-    <div class="exp-desc">
-      البداية الميدانية في المستودع بتجهيز وشحن طلبات المتجر، ثم الترقية للمكتب الرئيسي لتشغيل وتتبع الطلبات والإشراف على قسم الميديا والمحتوى.
-    </div>
-  </div>
-
-  <div class="exp-item">
-    <div class="exp-head">
-      <div class="exp-role">أميزنج كار — <span>بناء المتجر والتسويق (عمل جانبي مع صديق)</span></div>
-      <div class="exp-date">11/2024 – 04/2025</div>
-    </div>
-    <div class="exp-desc">
-      تأسيس وبناء متجر سلة لمستلزمات السيارات وإدارة العمليات التسويقية ومتابعة المبيعات كعقد جانبي.
-    </div>
-  </div>
-
-  <div class="exp-item">
-    <div class="exp-head">
-      <div class="exp-role">سرفايف (Survive) — <span>وجبات صحية واشتراكات (مشروع شخصي)</span></div>
-      <div class="exp-date">02/2024 – 11/2024</div>
-    </div>
-    <div class="exp-desc">
-      إعداد منيو وجبات صحية محسوبة السعرات الحرارية وتوفير خدمة اشتراكات متكاملة من البيت.
-    </div>
-  </div>
-
-  <!-- SKILLS & DIGITAL ASSETS IN GRID -->
-  <div class="grid-2">
-    <div>
-      <div class="sec-heading">المهارات والقدرات التشغيلية</div>
-      <ul class="skill-list">
-        <li>تشغيل الفروع وفحص الافتتاح والإغلاق</li>
-        <li>استلام إنتاج المطبخ بالوزن وحصر الهدر</li>
-        <li>إدارة تطبيقات التوصيل وبرامج الاشتراكات</li>
-        <li>متابعة وتدقيق مبيعات الكاشير (POS)</li>
-        <li>تطوير أنظمة تشغيلية كود مخصص (PWA)</li>
-        <li>ربط التحليلات Google Search Console & Analytics</li>
-      </ul>
-    </div>
-
-    <div>
-      <div class="sec-heading">الأنظمة والأصول الرقمية المنجزة</div>
-      <div class="assets-grid">
-        <div class="asset-card">
-          <h4>Pro House Operations</h4>
-          <p>نظام تشغيلي متكامل يخدم 3 فروع والمطبخ المركزي (PWA).</p>
+      <section>
+        <div class="app">
+          <span class="tag">الموقع التشغيلي الذي طوّرته</span>
+          <h3>نظام Pro House التشغيلي</h3>
+          <div class="sub">موقع تشغيلي يقدّم حلولًا تطويرية ذكية، ويعمل يوميًا في ثلاثة فروع ومطبخ مركزي — تطوير مستمر</div>
+          <div class="stats">
+            <div class="stat"><b>20</b><span>مشكلة تم حلها</span></div>
+            <div class="stat"><b>3</b><span>فروع ومطبخ مركزي</span></div>
+          </div>
+          <ul>
+            <li>كان الاستلام والجرد ورقيَّين، فطوّرتُ شاشات تسجّل الوزن والمتبقي والهدر مباشرة، فصار التوثيق أسهل على الموظف وأوضح للإدارة.</li>
+            <li>لكي لا يحتاج أحد إلى نقل الأرقام يدويًا، ربطتُ النظام بمنصات المبيعات والتوصيل والاشتراكات بمزامنة آلية.</li>
+            <li>ولأن الطلبية والتقارير تتكرر كل يوم، أتمتُّها: بيان الشيف بتخطيط النموذج الورقي المعتاد، وتقرير يومي بالبريد، وتنبيهات واتساب.</li>
+            <li>وأضفتُ اختبارات آلية تعمل مع كل تعديل، حتى لا يعطّل تحسينٌ جديد ما يعمل أصلًا.</li>
+          </ul>
         </div>
-        <div class="asset-card">
-          <h4>موقع prohouse.sa</h4>
-          <p>موقع كود مخصص مع إعداد الدومين والتحليلات.</p>
-        </div>
-        <div class="asset-card">
-          <h4>كشك البريكات (Kiosk)</h4>
-          <p>نظام حضور وانصراف للبريكات يعمل أوفلاين.</p>
-        </div>
-        <div class="asset-card">
-          <h4>موقع نادي فينكس</h4>
-          <p>منصة فنون قتالية مبنية على البحث الموثق.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+      </section>
 
-  <div class="footer-note">
-    نسخة تنفيذية معتمدة من السيرة الذاتية — حسن عيون السود | لمزيد من التفاصيل والاستعراض البصري: hsnoals.com
+      <section>
+        <h2>الخبرة</h2>
+
+        <div class="exp now">
+          <div class="exp-h">
+            <div class="exp-r">مطعم برو هاوس — <small>مساعد مشرف عام</small></div>
+            <div class="exp-d">11/2025 – الآن</div>
+          </div>
+          <p>أشرف ميدانيًا على ثلاثة فروع ومطبخ مركزي، وأطوّر النظام التشغيلي الذي يخدمها بالتوازي مع العمل اليومي.</p>
+        </div>
+
+        <div class="exp">
+          <div class="exp-h">
+            <div class="exp-r">أورنج بيد آند باث — <small>من المستودع إلى مكتب التشغيل</small></div>
+            <div class="exp-d">11/2024 – 11/2025</div>
+          </div>
+          <p>بدأتُ في المستودع، ثم انتقلتُ إلى المكتب الرئيسي لتشغيل الموقع وتتبّع الطلبات والإشراف على الإعلام والمحتوى.</p>
+        </div>
+
+        <div class="exp">
+          <div class="exp-h">
+            <div class="exp-r">سرفايف — <small>مشروع شخصي</small></div>
+            <div class="exp-d">02/2024 – 11/2024</div>
+          </div>
+          <p>وجبات صحية محسوبة السعرات بنظام اشتراكات.</p>
+        </div>
+
+        <div class="exp">
+          <div class="exp-h">
+            <div class="exp-r">أميزنج كار — <small>عمل جانبي</small></div>
+            <div class="exp-d">11/2024 – 04/2025</div>
+          </div>
+          <p>بناء متجر على سلة لمستلزمات السيارات وإدارة تسويقه.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <aside class="side">
+      <section>
+        <h2>التواصل</h2>
+        <ul class="contact">
+          <li><span>الموقع</span><b>جدة، المملكة العربية السعودية</b></li>
+          <li><span>البريد الإلكتروني</span><b>Hasanoyouna@gmail.com</b></li>
+          <li><span>الموقع الشخصي</span><b>hsnoals.com</b></li>
+          <li><span>GitHub</span><b>hasanoyounalsoud-stack</b></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>التقنيات</h2>
+        <div class="chips">
+          <span class="chip t">PWA</span>
+          <span class="chip t">JavaScript</span>
+          <span class="chip t">Supabase</span>
+          <span class="chip t">PostgreSQL</span>
+          <span class="chip t">GitHub Actions</span>
+          <span class="chip t">REST APIs</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>المهارات</h2>
+        <ul class="plist">
+          <li>تحليل العمليات وتشخيص التحديات وتطوير الحلول</li>
+          <li>تحويل العمل اليدوي إلى أنظمة آلية</li>
+          <li>ربط الأنظمة والمنصات الخارجية</li>
+          <li>التقارير وتحليل البيانات</li>
+        </ul>
+      </section>
+
+      <section>
+        <p class="qr">للتفاصيل والنسخة الحية:<br /><b>hsnoals.com</b></p>
+      </section>
+    </aside>
   </div>
 
 </body>
