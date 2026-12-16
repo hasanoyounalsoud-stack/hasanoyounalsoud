@@ -8,13 +8,15 @@
   @page { size: A4; margin: 0; }
 
   :root {
-    --deep: #064E46;
-    --accent: #0B6E62;
-    --bright: #10B981;
-    --soft: #E6F4F1;
-    --ink: #16191B;
-    --muted: #576563;
-    --line: #DDE6E3;
+    --deep: #0A4D3C;
+    --deep2: #11654E;
+    --accent: #0F766E;
+    --green: #15803D;
+    --bright: #34D399;
+    --soft: #EAF6F0;
+    --ink: #17201D;
+    --muted: #5C6B66;
+    --line: #DCE7E2;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,148 +25,122 @@
     font-family: 'Tajawal', system-ui, sans-serif;
     color: var(--ink);
     background: #fff;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-    width: 210mm;
-    height: 297mm;
+    width: 210mm; height: 297mm;
     margin: 0 auto;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    display: flex; flex-direction: column;
   }
 
-  /* ===== الهيدر ===== */
+  /* ===== الترويسة ===== */
   .top {
     flex-shrink: 0;
-    position: relative;
-    display: flex; align-items: center; gap: 22px;
-    padding: 26px 34px 24px;
+    display: flex; align-items: center; gap: 20px;
+    padding: 20px 30px 18px;
     color: #fff;
-    background:
-      radial-gradient(70% 140% at 0% 0%, rgba(16,185,129,.35), transparent 60%),
-      linear-gradient(135deg, var(--deep) 0%, #0A6358 100%);
+    background: linear-gradient(115deg, var(--deep) 0%, var(--deep2) 55%, #167A5C 100%);
   }
   .top img {
-    width: 92px; height: 92px; border-radius: 50%;
+    width: 84px; height: 84px; border-radius: 50%;
     object-fit: cover; object-position: center 20%;
-    border: 3px solid var(--bright);
-    box-shadow: 0 0 0 6px rgba(110,231,183,.16);
+    border: 3px solid rgba(255,255,255,.75);
     flex-shrink: 0;
   }
-  .top h1 { font-size: 31px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
-  .top .en { font-size: 13px; font-weight: 700; color: #A7F3D0; letter-spacing: .08em; margin-top: 2px; direction: ltr; text-align: right; }
-  .top .role { margin-top: 9px; font-size: 14.5px; font-weight: 700; }
-  .top .role b { color: #6EE7B7; font-weight: 800; }
+  .top h1 { font-size: 27px; font-weight: 800; line-height: 1.1; }
+  .top .alt { font-size: 12px; font-weight: 500; color: #BFE7D7; letter-spacing: .06em; margin-top: 1px; }
+  .top .line { margin-top: 6px; font-size: 13.5px; font-weight: 700; color: #EAF7F1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .tags span {
+    font-size: 10.5px; font-weight: 600; color: #EAF7F1;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.26);
+    border-radius: 999px; padding: 2px 10px;
+  }
 
-  /* ===== الجسم: عمودان ===== */
-  .body { display: grid; grid-template-columns: 1fr 66mm; flex: 1; min-height: 0; }
-  .main { padding: 18px 32px 16px 20px; }
-  .side { background: #F5FAF8; border-inline-end: 1px solid var(--line); padding: 20px 22px 20px 20px; }
+  /* ===== العمودان ===== */
+  .body { display: grid; grid-template-columns: 1fr 62mm; flex: 1; min-height: 0; }
+  .main { padding: 16px 28px 14px 18px; }
+  .side { background: #F3F9F6; border-inline-start: 1px solid var(--line); padding: 16px 18px 14px; }
 
   h2 {
-    display: flex; align-items: center; gap: 8px;
-    font-size: 13.5px; font-weight: 800; color: var(--deep);
-    margin: 0 0 9px;
+    display: flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 800; color: var(--green);
+    margin: 0 0 7px;
   }
-  h2::before { content: ''; width: 5px; height: 15px; border-radius: 3px; background: linear-gradient(180deg, var(--bright), var(--accent)); }
-  .main section + section, .side section + section { margin-top: 15px; }
+  h2::before { content: ''; width: 4px; height: 14px; border-radius: 2px; background: var(--green); }
+  .main section + section, .side section + section { margin-top: 16px; }
 
-  .summary { font-size: 12.5px; color: #33403E; line-height: 1.65; }
+  .summary { font-size: 12.4px; color: #2E3A36; line-height: 1.75; text-align: justify; }
+  .summary b { color: var(--deep); font-weight: 800; }
 
-  /* ===== بطاقة التطبيق (الأهم) ===== */
-  .app {
-    border: 1px solid #BFE3D6; border-radius: 12px;
-    background: linear-gradient(180deg, #F1FBF7 0%, #fff 100%);
-    padding: 12px 14px 11px;
-    position: relative;
-  }
-  .app .tag {
-    position: absolute; top: -9px; inset-inline-start: 14px;
-    font-size: 10.5px; font-weight: 800; color: #fff;
-    background: var(--accent); padding: 2px 10px; border-radius: 999px;
-  }
-  .app h3 { font-size: 16.5px; font-weight: 800; color: var(--deep); margin-top: 2px; }
-  .app .sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  /* ===== بطاقة النظام ===== */
+  .sys { border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px 10px; }
+  .sys h3 { font-size: 15px; font-weight: 800; color: var(--deep); }
+  .sys .sub { font-size: 10.8px; color: var(--muted); margin-top: 1px; line-height: 1.5; }
   .stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin: 9px 0 9px; }
-  .stat { background: #fff; border: 1px solid var(--line); border-radius: 9px; text-align: center; padding: 6px 2px 5px; }
-  .stat b { display: block; font-size: 20px; font-weight: 800; color: var(--accent); line-height: 1.2; }
-  .stat span { font-size: 10.8px; color: var(--muted); font-weight: 700; }
-  .app ul { list-style: none; display: grid; gap: 5px; }
-  .app li { position: relative; padding-inline-start: 15px; font-size: 11.6px; color: #2F3B39; line-height: 1.45; }
-  .app li::before { content: ''; position: absolute; inset-inline-start: 0; top: .5em; width: 7px; height: 7px; border-radius: 2px; background: var(--bright); }
+  .stat { background: var(--soft); border-radius: 8px; text-align: center; padding: 6px 4px 5px; }
+  .stat b { display: block; font-size: 17px; font-weight: 800; color: var(--green); line-height: 1.2; }
+  .stat span { font-size: 10.2px; color: var(--muted); font-weight: 600; line-height: 1.35; display: block; margin-top: 1px; }
+  .sys ul { list-style: none; display: grid; gap: 7px; }
+  .sys li { position: relative; padding-inline-start: 13px; font-size: 11.8px; color: #2E3A36; line-height: 1.55; }
+  .sys li::before { content: ''; position: absolute; inset-inline-start: 0; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+  .sys li b { color: var(--deep); font-weight: 800; }
 
-  /* ===== إنجاز بارز ===== */
-  .win {
-    display: flex; align-items: flex-start; gap: 10px;
-    border: 1px solid #CDE7DC; border-inline-start: 4px solid var(--bright);
-    border-radius: 9px; background: #F7FCFA;
-    padding: 9px 12px; margin-top: 10px;
-  }
-  .win .k { font-size: 11px; font-weight: 800; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 9px; white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
-  .win p { font-size: 11.8px; color: #2F3B39; line-height: 1.55; }
-  .win b { color: var(--deep); font-weight: 800; }
+  /* ===== الإنجاز البارز ===== */
+  .win { border-radius: 10px; background: var(--soft); padding: 10px 13px; }
+  .win h3 { font-size: 13.3px; font-weight: 800; color: var(--deep); margin-bottom: 3px; }
+  .win p { font-size: 11.8px; color: #2E3A36; line-height: 1.6; }
 
-  /* ===== منهج التطوير ===== */
-  .prin { list-style: none; display: grid; gap: 6px; }
-  .prin li { position: relative; padding-inline-start: 14px; font-size: 11.6px; color: #3A4745; line-height: 1.5; }
-  .prin li::before { content: ''; position: absolute; inset-inline-start: 0; top: .52em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-  .prin b { color: var(--deep); font-weight: 800; }
-
-  /* ===== الخبرات ===== */
-  .exp { position: relative; padding-inline-start: 14px; border-inline-start: 2px solid var(--line); }
-  .exp + .exp { margin-top: 10px; }
-  .exp.now { border-inline-start-color: var(--bright); }
-  .exp.now::before { content: ''; position: absolute; inset-inline-start: -6px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--bright); box-shadow: 0 0 0 3px #D1FAE5; }
-  .exp-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  /* ===== الخبرة ===== */
+  .exp + .exp { margin-top: 12px; }
+  .exp-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .exp-r { font-size: 13px; font-weight: 800; }
-  .exp-r small { font-size: 11.6px; font-weight: 700; color: var(--accent); }
-  .exp-d { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; direction: ltr; }
-  .exp p { font-size: 11.5px; color: #44524F; margin-top: 1px; line-height: 1.5; }
+  .exp-r small { font-size: 13px; font-weight: 800; color: var(--green); }
+  .exp-d { font-size: 9.8px; font-weight: 700; color: var(--muted); white-space: nowrap; direction: ltr; }
+  .exp p { font-size: 11.5px; color: #46524E; margin-top: 1px; line-height: 1.55; }
 
-  /* ===== الشريط الجانبي ===== */
-  .contact { list-style: none; display: grid; gap: 8px; }
-  .contact li { font-size: 11.8px; line-height: 1.35; }
-  .contact span { display: block; font-size: 9.8px; font-weight: 800; color: var(--accent); letter-spacing: .02em; }
-  .contact b { font-weight: 700; direction: ltr; unicode-bidi: plaintext; word-break: break-all; }
+  /* ===== الجانب ===== */
+  .contact { list-style: none; display: grid; gap: 7px; }
+  .contact li { font-size: 11.2px; line-height: 1.35; }
+  .contact span { display: block; font-size: 9.3px; font-weight: 800; color: var(--green); }
+  .contact b { font-weight: 700; direction: ltr; unicode-bidi: plaintext; word-break: break-word; }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { font-size: 11.4px; font-weight: 700; color: var(--deep); background: #fff; border: 1px solid #BFE3D6; border-radius: 999px; padding: 3px 10px; }
-  .chip.t { direction: ltr; }
+  .plist { list-style: none; display: grid; gap: 5px; }
+  .plist li { position: relative; padding-inline-start: 11px; font-size: 11.2px; font-weight: 700; color: #2E3A36; line-height: 1.45; }
+  .plist li::before { content: ''; position: absolute; inset-inline-start: 0; top: .5em; width: 4px; height: 4px; border-radius: 50%; background: var(--green); }
 
-  .plist { list-style: none; display: grid; gap: 6px; }
-  .plist li { font-size: 12px; font-weight: 700; color: #2F3B39; padding-inline-start: 12px; position: relative; line-height: 1.45; }
-  .plist li::before { content: ''; position: absolute; inset-inline-start: 0; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip {
+    font-size: 10.4px; font-weight: 700; color: var(--deep);
+    background: #fff; border: 1px solid #C6E0D5;
+    border-radius: 999px; padding: 2.5px 9px;
+  }
 
-  .qr { font-size: 11px; color: var(--muted); line-height: 1.6; }
-  .qr b { color: var(--deep); direction: ltr; unicode-bidi: plaintext; }
+  .qr { font-size: 9.8px; color: var(--muted); line-height: 1.6; }
+  .qr b { color: var(--green); direction: ltr; unicode-bidi: plaintext; }
+
+  /* الإنجليزية أطول بنفس المعنى */
+  html[lang="en"] .summary { font-size: 11.1px; line-height: 1.6; }
+  html[lang="en"] .sys li { font-size: 10.7px; line-height: 1.45; }
+  html[lang="en"] .win p { font-size: 10.7px; line-height: 1.5; }
+  html[lang="en"] .exp p { font-size: 10.6px; line-height: 1.5; }
+  html[lang="en"] .plist li { font-size: 10.4px; }
+  html[lang="en"] .sys ul { gap: 5px; }
+  html[lang="en"] .exp + .exp { margin-top: 9px; }
+  html[lang="en"] .main section + section { margin-top: 13px; }
 
   @media screen { body { box-shadow: 0 0 0 1px #e5e7eb; } }
 
-  /* ===== النسخة الإنجليزية (LTR) ===== */
-  html[dir="ltr"] .top .en { display: none; }
-  html[dir="ltr"] .top h1 { letter-spacing: 0; }
-  html[dir="ltr"] .exp-d { direction: ltr; }
-  html[dir="ltr"] .contact b { text-align: left; }
-  html[dir="ltr"] .summary { text-align: left; }
-
-  /* الإنجليزية أطول من العربية بنفس المعنى — تصغير بسيط ليبقى الملف صفحة واحدة */
-  html[lang="en"] .summary { font-size: 11px; line-height: 1.5; }
-  html[lang="en"] .app li { font-size: 10.3px; line-height: 1.36; }
-  html[lang="en"] .app ul { gap: 3px; }
-  html[lang="en"] .win p { font-size: 10.5px; line-height: 1.4; }
-  html[lang="en"] .prin li { font-size: 10.6px; line-height: 1.4; }
-  html[lang="en"] .exp p { font-size: 10.6px; line-height: 1.4; }
-  html[lang="en"] .main section + section { margin-top: 12px; }
-  html[lang="en"] .exp + .exp { margin-top: 8px; }
-
-  /* ===== عرض الشاشة على الجوال: عمود واحد بدل صفحة A4 ثابتة (لا يؤثر على الطباعة) ===== */
+  /* عرض على الجوال: عمود واحد (لا يؤثر على الطباعة) */
   @media screen and (max-width: 700px) {
     body { width: auto; height: auto; overflow: visible; box-shadow: none; display: block; }
-    .top { padding: 22px 18px; gap: 16px; }
-    .top h1 { font-size: 25px; }
+    .top { padding: 18px 16px; gap: 14px; }
+    .top h1 { font-size: 22px; }
     .body { grid-template-columns: 1fr; min-height: 0; }
-    .main { padding: 20px 18px; }
-    .side { border: 0; padding: 4px 18px 28px; }
+    .main { padding: 18px 16px; }
+    .side { border: 0; padding: 4px 16px 26px; }
     .exp-h { flex-direction: column; gap: 2px; }
+    .stats { grid-auto-flow: row; grid-auto-columns: auto; }
   }

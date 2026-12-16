@@ -36,6 +36,11 @@
       else el.textContent = text;
     }
 
+    /* ملفا السيرة الذاتية نسختان: الزر ينزّل النسخة بلغة الصفحة */
+    var cvPdf = isAr ? "assets/Hasan_Oyoun_AlSoud_CV.pdf" : "assets/Hasan_Oyoun_AlSoud_CV_EN.pdf";
+    var cvBtns = document.querySelectorAll("#cvNavBtn, #cvHeroBtn, #cvContactBtn");
+    for (var c = 0; c < cvBtns.length; c++) cvBtns[c].setAttribute("href", cvPdf);
+
     var numeric = document.querySelectorAll(".when, .time p, .store-card p, .sys-card p, #lessons p, .clips .n, #year");
     for (var j = 0; j < numeric.length; j++) convertDigits(numeric[j], isAr);
 
