@@ -109,3 +109,16 @@ create policy "coach reads events" on public.client_events for select to authent
 -- 2026-10-25: program = 51 sets/week, every exercise on exactly two days (3 = 2 + 1); soft-hidden sessions; clip previews
 alter table public.workout_logs add column if not exists hidden boolean not null default false;
 alter table public.exercises add column if not exists thumb text;
+
+-- trainee chooses own name on first login
+alter table public.profiles add column if not exists name_chosen boolean not null default true;
+create or replace function public.set_my_name(p text) returns void
+language plpgsql security definer set search_path = public as $$
+declare n text := btrim(coalesce(p,''));
+begin
+  if auth.uid() is null then raise exception 'not signed in'; end if;
+  if char_length(n) < 2 or char_length(n) > 30 then raise exception 'bad name'; end if;
+  update public.profiles set full_name = n, name_chosen = true where id = auth.uid();
+end $$;
+revoke all on function public.set_my_name(text) from public, anon;
+grant execute on function public.set_my_name(text) to authenticated;

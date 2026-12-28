@@ -609,6 +609,9 @@ async function viewHome() {
 
   app.innerHTML = `<div class="view">
     <div class="kicker">${fmtDay(today())}</div><div class="h1">أهلاً ${esc(firstName(state.profile.full_name))}</div>
+    ${state.profile.name_chosen === false ? `<div class="card mt info" id="nameAsk"><div class="b">اختار اسمك 👋</div>
+      <div class="sm muted mt1">اكتب الاسم اللي بدك يظهرلك بالموقع.</div>
+      <div class="row mt"><input class="grow" id="nmIn" maxlength="30" placeholder="اسمك" autocomplete="off" /><button class="btn" id="nmSave" disabled>حفظ</button></div></div>` : ''}
     <div class="mt">${hero}</div>
     ${program?._flex && !(Array.isArray(state.profile.train_days) && state.profile.train_days.length === program.program_days.length) && !store.get('daysAsked')
       ? `<div class="card mt info" id="daysAsk"><div class="b">اختار أيام تمرينك 📅</div>
@@ -631,6 +634,17 @@ async function viewHome() {
     <div class="card">${logs.length ? logs.slice(0, 5).map((l) => sessionRow(l, `#/w/${l.id}`)).join('') : '<div class="empty">ما في حصص لسا. ابدأ أول تمرين من فوق.</div>'}</div>
   </div>`;
 
+  const nask = $('#nameAsk');
+  if (nask) {
+    const inp = $('#nmIn', nask), sv = $('#nmSave', nask);
+    inp.oninput = () => (sv.disabled = inp.value.trim().length < 2);
+    sv.onclick = async () => {
+      sv.disabled = true;
+      const { error } = await sb.rpc('set_my_name', { p: inp.value.trim() });
+      if (error) { fail(error); sv.disabled = false; return; }
+      state.profile.full_name = inp.value.trim(); state.profile.name_chosen = true; toast('أهلاً ' + state.profile.full_name + ' 💪'); viewHome();
+    };
+  }
   const ask = $('#daysAsk');
   if (ask) {
     const need = program.program_days.length, sel = new Set();
